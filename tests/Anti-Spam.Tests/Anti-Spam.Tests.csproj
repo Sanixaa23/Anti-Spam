@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The game's DLLs can't run outside Unturned, so the plugin's sources are compiled in here together
+       with Fakes.cs, which stands in for the few Unturned and Rocket types they touch. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Sanixaa.Anti_Spam.Tests</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <!-- SYSLIB0014: HttpWebRequest is outdated on .NET 8, but right for the plugin's .NET Framework. -->
+    <NoWarn>$(NoWarn);SYSLIB0014;NU1701</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../../*.cs;../../Core/*.cs;../../Discord/*.cs;../../Commands/*.cs" LinkBase="Plugin" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+    <PackageReference Include="RestoreMonarchy.RocketRedist" Version="3.*" ExcludeAssets="all" GeneratePathProperty="true" NoWarn="NU1701" />
+    <Reference Include="$(PkgRestoreMonarchy_RocketRedist)/lib/net48/Rocket.API.dll" />
+  </ItemGroup>
+
+</Project>

@@ -1,20 +1,17 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net48</TargetFramework>
-	  <LangVersion>latest</LangVersion>
-	  <RootNamespace>Sani.Anti_Spam</RootNamespace>
-    <Version>1.0.0</Version>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Sanixaa.Anti_Spam</RootNamespace>
+    <!-- Rocket names the plugin's folder and configuration file after the assembly. -->
+    <AssemblyName>Anti-Spam</AssemblyName>
+    <Version>2.0.0</Version>
+    <DefaultItemExcludes>$(DefaultItemExcludes);tests/**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>
-	  <PackageReference Include="RestoreMonarchy.RocketRedist" Version="3.*" ExcludeAssets="runtime" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Reference Include="ShimmyMySherbet.DiscordWebhooks">
-      <HintPath>..\..\..\..\Downloads\ShimmyMySherbet.DiscordWebhooks.v2.0.0.0.dll</HintPath>
-    </Reference>
+    <PackageReference Include="RestoreMonarchy.RocketRedist" Version="3.*" ExcludeAssets="runtime" />
   </ItemGroup>
 
 </Project>
